@@ -166,11 +166,30 @@ function setupLandingHandlers() {
         });
     });
 
-    const mobileBtn = document.querySelector('.mobile-menu-btn');
-    const mobileMenu = document.querySelector('.mobile-menu');
-    if (mobileBtn && mobileMenu) {
+    document.querySelectorAll('.navbar-links a[href^="#"], .mobile-link[href^="#"]').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const id = this.getAttribute('href').slice(1);
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileOverlay = document.getElementById('mobile-menu-overlay');
+    if (mobileBtn && mobileOverlay) {
         mobileBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('active');
+            mobileOverlay.classList.toggle('active');
+        });
+        mobileOverlay.addEventListener('click', (e) => {
+            if (e.target === mobileOverlay) {
+                mobileOverlay.classList.remove('active');
+            }
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileOverlay.classList.remove('active');
+            });
         });
     }
 }

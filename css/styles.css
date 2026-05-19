@@ -1577,6 +1577,48 @@ select {
     animation: slideUp 0.6s ease forwards;
 }
 
+/* Mobile Menu */
+.mobile-menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    backdrop-filter: blur(10px);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: var(--transition);
+}
+
+.mobile-menu-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.mobile-menu-content {
+    text-align: center;
+    padding: 24px;
+    max-width: 320px;
+    width: 100%;
+}
+
+.mobile-link {
+    display: block;
+    padding: 16px 0;
+    color: var(--white-muted);
+    font-size: 16px;
+    font-weight: 500;
+    transition: var(--transition);
+    text-decoration: none;
+    border-bottom: 1px solid var(--dark-border);
+}
+
+.mobile-link:hover {
+    color: var(--white);
+}
+
 /* Responsive */
 @media (min-width: 768px) {
     .navbar-links {

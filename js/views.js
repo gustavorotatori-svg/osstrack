@@ -5,7 +5,7 @@ function renderLanding() {
             <div class="logo-icon">🥋</div>
             OssTrack
         </a>
-        <div class="navbar-links">
+        <div class="navbar-links" id="navbar-links">
             <a href="#features">Recursos</a>
             <a href="#how">Como Funciona</a>
             <a href="#plans">Planos</a>
@@ -14,11 +14,22 @@ function renderLanding() {
         <div class="navbar-actions">
             <button class="btn btn-secondary btn-sm" data-nav="login">Entrar</button>
             <button class="btn btn-primary btn-sm" data-nav="signup">Começar Grátis</button>
-            <button class="mobile-menu-btn" aria-label="Menu">
+            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu">
                 <span></span><span></span><span></span>
             </button>
         </div>
     </nav>
+    <div class="mobile-menu-overlay" id="mobile-menu-overlay">
+        <div class="mobile-menu-content">
+            <a href="#features" class="mobile-link">Recursos</a>
+            <a href="#how" class="mobile-link">Como Funciona</a>
+            <a href="#plans" class="mobile-link">Planos</a>
+            <a href="#depoimentos" class="mobile-link">Depoimentos</a>
+            <hr style="border-color:var(--dark-border);margin:16px 0;">
+            <button class="btn btn-primary btn-block" data-nav="signup">Começar Grátis</button>
+            <button class="btn btn-secondary btn-block" data-nav="login" style="margin-top:8px;">Entrar</button>
+        </div>
+    </div>
 
     <section class="hero">
         <div class="hero-bg"></div>
